@@ -1,171 +1,182 @@
 'use client';
 
+import React from 'react';
 import { motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
 
-export default function Hero() {
-  const [scrollY, setScrollY] = useState(0);
+const Hero = () => {
   const { t } = useLanguage();
 
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Parallax Background Image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center parallax-bg"
-        style={{
-          backgroundImage: 'url(https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80)',
-          transform: `translateY(${scrollY * 0.5}px)`,
-        }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-br from-navy/70 via-navy/60 to-navy/80"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-navy/40 via-transparent to-transparent"></div>
+    <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-deep-navy via-midnight-blue to-cool-accent">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 opacity-10">
+        <div className="absolute inset-0 bg-repeat" style={{backgroundImage: "url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%23ffffff\" fill-opacity=\"0.1\"%3E%3Ccircle cx=\"30\" cy=\"30\" r=\"4\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')"}}></div>
       </div>
 
       {/* Floating Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      <div className="absolute inset-0 overflow-hidden">
         <motion.div
-          animate={{ 
-            y: [0, -30, 0], 
-            rotate: [0, 8, 0],
-            scale: [1, 1.1, 1]
+          animate={{
+            y: [0, -20, 0],
+            rotate: [0, 5, 0],
           }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-20 left-10 w-20 h-20 bg-gold/20 rounded-full blur-sm"
+          transition={{
+            duration: 6,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+          className="absolute top-20 left-10 w-20 h-20 bg-vibrant-red/20 rounded-full blur-xl"
         />
         <motion.div
-          animate={{ 
-            y: [0, 25, 0], 
+          animate={{
+            y: [0, 20, 0],
             rotate: [0, -5, 0],
-            scale: [1, 0.9, 1]
           }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-          className="absolute top-40 right-20 w-16 h-16 bg-gold/30 rounded-full blur-sm"
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+          className="absolute top-40 right-20 w-32 h-32 bg-cool-accent/20 rounded-full blur-xl"
         />
         <motion.div
-          animate={{ 
-            y: [0, -15, 0], 
+          animate={{
+            y: [0, -15, 0],
             rotate: [0, 3, 0],
-            scale: [1, 1.2, 1]
           }}
-          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 4 }}
-          className="absolute bottom-40 left-1/4 w-12 h-12 bg-gold/25 rounded-full blur-sm"
-        />
-        <motion.div
-          animate={{ 
-            y: [0, 20, 0], 
-            rotate: [0, -4, 0],
-            scale: [1, 0.8, 1]
+          transition={{
+            duration: 7,
+            repeat: Infinity,
+            ease: "easeInOut"
           }}
-          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-          className="absolute top-60 right-1/3 w-8 h-8 bg-white/20 rounded-full blur-sm"
-        />
-        <motion.div
-          animate={{ 
-            y: [0, -25, 0], 
-            rotate: [0, 6, 0],
-            scale: [1, 1.3, 1]
-          }}
-          transition={{ duration: 11, repeat: Infinity, ease: "easeInOut", delay: 3 }}
-          className="absolute bottom-60 right-1/4 w-14 h-14 bg-gold/15 rounded-full blur-sm"
+          className="absolute bottom-40 left-1/4 w-16 h-16 bg-white/10 rounded-full blur-lg"
         />
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 text-center">
-        <motion.h1
-          initial={{ opacity: 0, y: 80 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, ease: "easeOut" }}
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-display font-bold text-white mb-8 leading-tight"
-        >
-          <motion.span
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            className="block"
-          >
-            {t('hero.title')}
-          </motion.span>
-          <motion.span
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.6 }}
-            className="block bg-gradient-to-r from-gold via-gold-light to-gold bg-clip-text text-transparent"
-          >
-            {t('hero.subtitle')}
-          </motion.span>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.9 }}
-          className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-white/90 mb-12 max-w-3xl mx-auto leading-relaxed"
-        >
-          {t('hero.description')}
-        </motion.p>
-
+      {/* Main Content */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 1.2 }}
-          className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center"
+          transition={{ duration: 0.8, ease: 'easeOut' }}
+          className="space-y-8"
         >
-          <motion.button
-            whileHover={{ 
-              scale: 1.08, 
-              y: -5,
-              boxShadow: "0 20px 40px rgba(251, 191, 36, 0.4)"
-            }}
-            whileTap={{ scale: 0.95 }}
-            className="bg-gradient-to-r from-gold to-gold-light text-navy px-8 sm:px-10 py-4 sm:py-5 rounded-xl font-semibold text-base sm:text-lg shadow-2xl hover:shadow-gold/25 transition-all duration-300 hover-glow w-full sm:w-auto"
+          {/* Badge */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="inline-flex items-center px-6 py-3 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white text-sm font-medium"
           >
-            {t('hero.explore')}
-          </motion.button>
-          <motion.button
-            whileHover={{ 
-              scale: 1.08, 
-              y: -5,
-              backgroundColor: "rgba(255, 255, 255, 0.2)",
-              borderColor: "rgba(255, 255, 255, 0.6)"
-            }}
-            whileTap={{ scale: 0.95 }}
-            className="glass border-2 border-white/30 text-white px-8 sm:px-10 py-4 sm:py-5 rounded-xl font-semibold text-base sm:text-lg hover:bg-white/10 hover:border-white/50 transition-all duration-300 w-full sm:w-auto"
+            <span className="w-2 h-2 bg-vibrant-red rounded-full mr-3 animate-pulse"></span>
+            {t('hero.badge')}
+          </motion.div>
+
+          {/* Main Headline */}
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="text-5xl sm:text-6xl lg:text-7xl font-heading font-bold text-white leading-tight"
           >
-            {t('hero.trial')}
-          </motion.button>
+            {t('hero.title')}
+          </motion.h1>
+
+          {/* Subtitle */}
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="text-xl sm:text-2xl text-white/90 max-w-3xl mx-auto leading-relaxed"
+          >
+            {t('hero.subtitle')}
+          </motion.p>
+
+          {/* CTA Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+            className="flex flex-col sm:flex-row gap-6 justify-center items-center pt-8"
+          >
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Link
+                href="#courses"
+                className="btn-primary text-lg px-10 py-5 shadow-2xl"
+              >
+                {t('hero.cta.primary')}
+              </Link>
+            </motion.div>
+            
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Link
+                href="#contact"
+                className="btn-outline text-lg px-10 py-5 bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white hover:text-deep-navy"
+              >
+                {t('hero.cta.secondary')}
+              </Link>
+            </motion.div>
+          </motion.div>
+
+          {/* Stats */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="grid grid-cols-1 sm:grid-cols-3 gap-8 pt-16 max-w-4xl mx-auto"
+          >
+            {[
+              { number: '500+', label: t('hero.stats.students') },
+              { number: '15+', label: t('hero.stats.languages') },
+              { number: '98%', label: t('hero.stats.success') },
+            ].map((stat, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, delay: 0.7 + index * 0.1 }}
+                className="text-center"
+              >
+                <div className="text-3xl sm:text-4xl font-heading font-bold text-white mb-2">
+                  {stat.number}
+                </div>
+                <div className="text-white/80 text-sm sm:text-base">
+                  {stat.label}
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
         </motion.div>
       </div>
 
-      {/* Enhanced Scroll Indicator */}
+      {/* Scroll Indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="absolute bottom-10 left-1/2 transform -translate-x-1/2"
+        transition={{ duration: 1, delay: 1 }}
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
       >
         <motion.div
-          animate={{ y: [0, 15, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          className="flex flex-col items-center text-white/80"
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 2, repeat: Infinity }}
+          className="flex flex-col items-center text-white/60"
         >
-          <span className="text-sm font-medium mb-2">Scroll to explore</span>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-            className="text-3xl"
-          >
-            ↓
-          </motion.div>
+          <span className="text-sm mb-2">{t('hero.scroll')}</span>
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
         </motion.div>
       </motion.div>
-    </section>
+    </div>
   );
-}
+};
+
+export default Hero;

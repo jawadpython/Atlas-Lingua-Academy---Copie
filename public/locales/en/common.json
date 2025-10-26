@@ -1,60 +1,193 @@
 {
   "nav": {
-    "home": "Home",
     "about": "About",
     "courses": "Courses",
     "testimonials": "Testimonials",
-    "blog": "Blog",
-    "contact": "Contact"
+    "contact": "Contact",
+    "cta": "Get Started"
   },
   "hero": {
-    "slogan": "Master Languages, Master Opportunities.",
-    "subtext": "Professional language training for adults and organizations in Rabat.",
-    "exploreCourses": "Explore Courses",
-    "bookTrial": "Book a Free Trial"
+    "badge": "Premium Language Learning",
+    "title": "Master Languages, Master Opportunities",
+    "subtitle": "Transform your career and personal growth with our expert-led language courses designed for professionals and ambitious learners.",
+    "cta": {
+      "primary": "Explore Courses",
+      "secondary": "Join Now"
+    },
+    "stats": {
+      "students": "Happy Students",
+      "languages": "Languages Taught",
+      "success": "Success Rate"
+    },
+    "scroll": "Scroll to explore"
   },
   "about": {
-    "title": "Our Philosophy",
-    "description": "At Atlas Lingua Academy, we believe that language mastery opens doors to unlimited opportunities. Our mission is to help adults and professionals communicate confidently in a globalized world. We combine proven teaching methodologies with personalized attention to ensure your success."
+    "badge": "About Us",
+    "title": "Excellence in Language Education",
+    "description": "At Atlas Lingua Academy, we believe that language learning is more than just memorizing words and grammar rules. It's about opening doors to new opportunities, connecting with people from different cultures, and expanding your worldview. Our experienced instructors and innovative teaching methods ensure that every student achieves their language learning goals.",
+    "features": {
+      "experience": {
+        "title": "15+ Years Experience",
+        "description": "Decades of expertise in language education"
+      },
+      "experts": {
+        "title": "Native Instructors",
+        "description": "Learn from certified native speakers"
+      },
+      "method": {
+        "title": "Proven Methods",
+        "description": "Evidence-based teaching approaches"
+      }
+    },
+    "cta": "Learn More About Us"
   },
   "courses": {
-    "title": "Our Courses",
-    "learnMore": "Learn More",
+    "badge": "Our Courses",
+    "title": "Choose Your Language Journey",
+    "description": "Discover our comprehensive language programs designed to meet your specific needs, whether you're a beginner or looking to perfect your skills.",
     "english": {
-      "name": "English for Professionals",
-      "levels": "Beginner to Advanced",
-      "duration": "3-12 months"
+      "title": "English Mastery",
+      "description": "Comprehensive English course covering all aspects from basic grammar to advanced business communication.",
+      "level": "All Levels",
+      "duration": "6 Months",
+      "price": "$299",
+      "features": {
+        "grammar": "Advanced Grammar",
+        "conversation": "Fluency Practice",
+        "business": "Business English",
+        "certification": "IELTS Preparation"
+      }
     },
     "french": {
-      "name": "French Excellence",
-      "levels": "Beginner to Advanced",
-      "duration": "3-12 months"
+      "title": "French Excellence",
+      "description": "Master the language of love and diplomacy with our immersive French program.",
+      "level": "All Levels",
+      "duration": "8 Months",
+      "price": "$349",
+      "features": {
+        "grammar": "French Grammar",
+        "conversation": "Conversational French",
+        "culture": "French Culture",
+        "certification": "DELF Preparation"
+      }
     },
     "spanish": {
-      "name": "Spanish Mastery",
-      "levels": "Beginner to Advanced",
-      "duration": "3-12 months"
+      "title": "Spanish Fluency",
+      "description": "Learn one of the world's most spoken languages with our dynamic Spanish course.",
+      "level": "All Levels",
+      "duration": "6 Months",
+      "price": "$279",
+      "features": {
+        "grammar": "Spanish Grammar",
+        "conversation": "Speaking Practice",
+        "culture": "Latin Culture",
+        "certification": "DELE Preparation"
+      }
+    },
+    "features": {
+      "title": "What's Included"
+    },
+    "cta": "Start Learning",
+    "bottom": {
+      "title": "Ready to Start Your Language Journey?",
+      "description": "Join thousands of successful students who have transformed their careers and lives through language learning.",
+      "cta": "Get Started Today"
     }
   },
   "testimonials": {
-    "title": "What Our Students Say"
-  },
-  "blog": {
-    "title": "Latest Insights",
-    "readMore": "Read More"
+    "badge": "Success Stories",
+    "title": "What Our Students Say",
+    "description": "Hear from our successful students who have achieved their language learning goals and transformed their careers.",
+    "testimonial1": {
+      "name": "Sarah Johnson",
+      "role": "Marketing Director",
+      "company": "TechCorp",
+      "content": "The English course at Atlas Lingua Academy completely transformed my career. The instructors are amazing and the curriculum is perfectly structured for professionals."
+    },
+    "testimonial2": {
+      "name": "Ahmed Al-Rashid",
+      "role": "Business Analyst",
+      "company": "Global Finance",
+      "content": "I learned French in just 8 months and now I can confidently communicate with our international clients. The teaching methods are exceptional."
+    },
+    "testimonial3": {
+      "name": "Maria Rodriguez",
+      "role": "Project Manager",
+      "company": "Innovation Labs",
+      "content": "The Spanish course exceeded my expectations. The cultural immersion aspect made learning so much more engaging and effective."
+    },
+    "testimonial4": {
+      "name": "David Chen",
+      "role": "Software Engineer",
+      "company": "StartupXYZ",
+      "content": "Atlas Lingua Academy helped me achieve fluency in English, which opened doors to international opportunities I never thought possible."
+    },
+    "stats": {
+      "satisfaction": "Student Satisfaction",
+      "students": "Graduates",
+      "languages": "Languages Available"
+    }
   },
   "contact": {
-    "title": "Get in Touch",
-    "name": "Name",
-    "email": "Email",
-    "message": "Message",
-    "courseInterest": "Course Interest",
-    "submit": "Send Message",
-    "success": "Thank you! We'll get back to you soon."
+    "badge": "Get In Touch",
+    "title": "Ready to Start Learning?",
+    "description": "Contact us today to begin your language learning journey. Our team is here to help you choose the perfect course and answer any questions you may have.",
+    "info": {
+      "address": {
+        "title": "Visit Us",
+        "details": "123 Education Street, Rabat 10000, Morocco"
+      },
+      "phone": {
+        "title": "Call Us",
+        "details": "+212 5XX-XXX-XXX"
+      },
+      "email": {
+        "title": "Email Us",
+        "details": "info@atlaslingua.ma"
+      }
+    },
+    "map": {
+      "title": "Our Location",
+      "placeholder": "Interactive map will be displayed here"
+    },
+    "form": {
+      "title": "Send us a Message",
+      "description": "Fill out the form below and we'll get back to you within 24 hours.",
+      "name": "Full Name",
+      "namePlaceholder": "Enter your full name",
+      "email": "Email Address",
+      "emailPlaceholder": "Enter your email address",
+      "phone": "Phone Number",
+      "phonePlaceholder": "Enter your phone number",
+      "message": "Message",
+      "messagePlaceholder": "Tell us about your language learning goals...",
+      "submit": "Send Message",
+      "submitting": "Sending...",
+      "success": "Thank you! Your message has been sent successfully."
+    }
   },
   "footer": {
-    "address": "123 Avenue Hassan II, Rabat, Morocco",
-    "hours": "Mon - Sat: 9:00 AM - 7:00 PM",
-    "copyright": "© 2025 Atlas Lingua Academy. All rights reserved."
+    "description": "Atlas Lingua Academy is committed to providing world-class language education that empowers students to achieve their personal and professional goals.",
+    "sections": {
+      "academy": "Academy",
+      "courses": "Courses",
+      "support": "Support"
+    },
+    "links": {
+      "about": "About Us",
+      "courses": "Our Courses",
+      "testimonials": "Testimonials",
+      "contact": "Contact",
+      "english": "English",
+      "french": "French",
+      "spanish": "Spanish",
+      "german": "German",
+      "help": "Help Center",
+      "faq": "FAQ",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "cookies": "Cookie Policy"
+    },
+    "copyright": "All rights reserved."
   }
 }

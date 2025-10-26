@@ -1,105 +1,199 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import Image from 'next/image';
+import React, { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { useLanguage } from '@/contexts/LanguageContext';
 
-export default function About() {
+const About = () => {
   const { t } = useLanguage();
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: '-100px' });
+
+  const features = [
+    {
+      icon: (
+        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+      ),
+      title: t('about.features.experience.title'),
+      description: t('about.features.experience.description'),
+    },
+    {
+      icon: (
+        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+      ),
+      title: t('about.features.experts.title'),
+      description: t('about.features.experts.description'),
+    },
+    {
+      icon: (
+        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      ),
+      title: t('about.features.method.title'),
+      description: t('about.features.method.description'),
+    },
+  ];
+
   return (
-    <section id="about" className="py-24 bg-white relative overflow-hidden">
-      {/* Section divider from previous section */}
-      <div className="curve-divider"></div>
-      
-      {/* Background decorative elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-10 right-20 w-24 h-24 bg-gold/10 rounded-full blur-2xl"></div>
-        <div className="absolute bottom-10 left-20 w-32 h-32 bg-navy/5 rounded-full blur-3xl"></div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-20"
-        >
-          <h2 className="text-4xl md:text-6xl font-display font-bold text-navy mb-6">{t('about.title')}</h2>
-          <div className="w-32 h-1 bg-gradient-to-r from-gold to-gold-light mx-auto rounded-full"></div>
-          <p className="text-xl text-navy/70 mt-6 max-w-3xl mx-auto">
-            {t('about.subtitle')}
-          </p>
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 gap-16 items-center">
+    <section id="about" ref={ref} className="py-20 bg-light-bg">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          {/* Left Column - Image */}
           <motion.div
-            initial={{ opacity: 0, x: -100, y: 50 }}
-            whileInView={{ opacity: 1, x: 0, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 1, ease: "easeOut" }}
+            initial={{ opacity: 0, x: -50 }}
+            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
             className="relative"
           >
-            <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-2xl">
-              <Image
-                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                alt="Professional language learning classroom at Atlas Lingua Academy"
-                fill
-                className="object-cover"
-                priority
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy/20 to-transparent"></div>
+            <div className="relative">
+              {/* Main Image Placeholder */}
+              <div className="aspect-[4/5] rounded-3xl bg-gradient-to-br from-deep-navy to-midnight-blue overflow-hidden shadow-2xl">
+                <div className="w-full h-full bg-gradient-to-br from-deep-navy/80 to-midnight-blue/80 flex items-center justify-center">
+                  <div className="text-center text-white">
+                    <div className="w-32 h-32 mx-auto mb-6 bg-white/20 rounded-full flex items-center justify-center">
+                      <svg className="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                      </svg>
+                    </div>
+                    <h3 className="text-2xl font-heading font-bold mb-2">Language Learning</h3>
+                    <p className="text-white/80">Professional Excellence</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Floating Cards */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
+                transition={{ duration: 0.8, delay: 0.3 }}
+                className="absolute -top-6 -right-6 bg-white rounded-2xl p-6 shadow-xl border border-gray-100"
+              >
+                <div className="flex items-center space-x-3">
+                  <div className="w-12 h-12 bg-vibrant-red/10 rounded-xl flex items-center justify-center">
+                    <svg className="w-6 h-6 text-vibrant-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-heading font-bold text-deep-navy">15+</div>
+                    <div className="text-sm text-gray-600">Languages</div>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
+                transition={{ duration: 0.8, delay: 0.5 }}
+                className="absolute -bottom-6 -left-6 bg-white rounded-2xl p-6 shadow-xl border border-gray-100"
+              >
+                <div className="flex items-center space-x-3">
+                  <div className="w-12 h-12 bg-cool-accent/10 rounded-xl flex items-center justify-center">
+                    <svg className="w-6 h-6 text-cool-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-heading font-bold text-deep-navy">500+</div>
+                    <div className="text-sm text-gray-600">Students</div>
+                  </div>
+                </div>
+              </motion.div>
             </div>
-            {/* Decorative frame */}
-            <div className="absolute -top-4 -left-4 w-full h-full border-2 border-gold/30 rounded-2xl"></div>
-            <div className="absolute -top-2 -left-2 w-full h-full border border-gold/50 rounded-2xl"></div>
           </motion.div>
 
+          {/* Right Column - Content */}
           <motion.div
-            initial={{ opacity: 0, x: 100, y: 50 }}
-            whileInView={{ opacity: 1, x: 0, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
+            initial={{ opacity: 0, x: 50 }}
+            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
             className="space-y-8"
           >
-            <div className="space-y-6">
-              <p className="text-xl text-navy/80 leading-relaxed">
-                {t('about.description1')}
-              </p>
-              <p className="text-xl text-navy/80 leading-relaxed">
-                {t('about.description2')}
-              </p>
-            </div>
-            
-            {/* Key features */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="glass-card rounded-xl p-4 text-center">
-                <div className="text-2xl mb-2">🎯</div>
-                <h4 className="font-semibold text-navy">{t('about.personalized')}</h4>
-                <p className="text-sm text-navy/70">{t('about.personalized.desc')}</p>
-              </div>
-              <div className="glass-card rounded-xl p-4 text-center">
-                <div className="text-2xl mb-2">🏆</div>
-                <h4 className="font-semibold text-navy">{t('about.professional')}</h4>
-                <p className="text-sm text-navy/70">{t('about.professional.desc')}</p>
-              </div>
-            </div>
-            
-            <motion.button
-              whileHover={{ 
-                scale: 1.05, 
-                y: -2,
-                boxShadow: "0 15px 30px rgba(31, 41, 55, 0.3)"
-              }}
-              whileTap={{ scale: 0.95 }}
-              className="bg-gradient-to-r from-navy to-navy-light text-white px-10 py-4 rounded-xl font-semibold hover:from-gold hover:to-gold-light hover:text-navy transition-all duration-300 shadow-lg hover:shadow-xl"
+            {/* Section Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="inline-flex items-center px-4 py-2 rounded-full bg-vibrant-red/10 text-vibrant-red text-sm font-medium"
             >
-              {t('about.learnMore')}
-            </motion.button>
+              <span className="w-2 h-2 bg-vibrant-red rounded-full mr-2"></span>
+              {t('about.badge')}
+            </motion.div>
+
+            {/* Main Heading */}
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="text-4xl sm:text-5xl font-heading font-bold text-deep-navy leading-tight"
+            >
+              {t('about.title')}
+            </motion.h2>
+
+            {/* Description */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="text-lg text-gray-600 leading-relaxed"
+            >
+              {t('about.description')}
+            </motion.p>
+
+            {/* Features Grid */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+              className="grid grid-cols-1 sm:grid-cols-2 gap-6"
+            >
+              {features.map((feature, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                  transition={{ duration: 0.6, delay: 0.6 + index * 0.1 }}
+                  className="flex items-start space-x-4 p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+                >
+                  <div className="flex-shrink-0 w-12 h-12 bg-vibrant-red/10 rounded-xl flex items-center justify-center text-vibrant-red">
+                    {feature.icon}
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-heading font-semibold text-deep-navy mb-2">
+                      {feature.title}
+                    </h3>
+                    <p className="text-gray-600 text-sm">
+                      {feature.description}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            {/* CTA Button */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.6, delay: 0.8 }}
+            >
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="btn-primary"
+              >
+                {t('about.cta')}
+              </motion.button>
+            </motion.div>
           </motion.div>
         </div>
       </div>
     </section>
   );
-}
+};
+
+export default About;

@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 
 export default function WhatsAppButton() {
   const phoneNumber = '+212615076815';
-  const message = encodeURIComponent('Hello! I\'m interested in learning more about Atlas Lingua Academy.');
+  const message = encodeURIComponent('Hello! I\'m interested in learning more about your language programs. Could you help me get started?');
 
   return (
     <motion.a

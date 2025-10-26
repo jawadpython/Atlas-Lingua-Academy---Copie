@@ -1,240 +1,236 @@
 'use client';
 
-import { motion, AnimatePresence } from 'framer-motion';
-import { useState } from 'react';
+import React, { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { useLanguage } from '@/contexts/LanguageContext';
 
-const courses = [
-  {
-    id: 1,
-    name: 'English for Professionals',
-    icon: '🇬🇧',
-    levels: 'Beginner to Advanced',
-    duration: '3-12 months',
-    description: 'Comprehensive English training for professional success',
-    whoFor: 'Business professionals, executives, and career-focused individuals',
-    features: ['Business communication', 'Presentation skills', 'Negotiation techniques', 'Cultural awareness'],
-    price: 'From 2,500 MAD/month',
-    schedule: 'Flexible scheduling available',
-  },
-  {
-    id: 2,
-    name: 'French Excellence',
-    icon: '🇫🇷',
-    levels: 'Beginner to Advanced',
-    duration: '3-12 months',
-    description: 'Master the language of culture and business',
-    whoFor: 'Professionals working with French-speaking markets',
-    features: ['Business French', 'Cultural etiquette', 'Professional writing', 'Speaking confidence'],
-    price: 'From 2,500 MAD/month',
-    schedule: 'Flexible scheduling available',
-  },
-  {
-    id: 3,
-    name: 'Spanish Mastery',
-    icon: '🇪🇸',
-    levels: 'Beginner to Advanced',
-    duration: '3-12 months',
-    description: 'Unlock opportunities across the Spanish-speaking world',
-    whoFor: 'Professionals expanding into Latin American markets',
-    features: ['Business Spanish', 'Regional variations', 'Cultural nuances', 'Professional networking'],
-    price: 'From 2,500 MAD/month',
-    schedule: 'Flexible scheduling available',
-  },
-];
-
-export default function Courses() {
-  const [selectedCourse, setSelectedCourse] = useState<any>(null);
+const Courses = () => {
   const { t } = useLanguage();
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: '-100px' });
+
+  const courses = [
+    {
+      id: 1,
+      title: t('courses.english.title'),
+      description: t('courses.english.description'),
+      level: t('courses.english.level'),
+      duration: t('courses.english.duration'),
+      price: t('courses.english.price'),
+      features: [
+        t('courses.english.features.grammar'),
+        t('courses.english.features.conversation'),
+        t('courses.english.features.business'),
+        t('courses.english.features.certification'),
+      ],
+      color: 'from-blue-500 to-blue-600',
+      icon: (
+        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+        </svg>
+      ),
+    },
+    {
+      id: 2,
+      title: t('courses.french.title'),
+      description: t('courses.french.description'),
+      level: t('courses.french.level'),
+      duration: t('courses.french.duration'),
+      price: t('courses.french.price'),
+      features: [
+        t('courses.french.features.grammar'),
+        t('courses.french.features.conversation'),
+        t('courses.french.features.culture'),
+        t('courses.french.features.certification'),
+      ],
+      color: 'from-purple-500 to-purple-600',
+      icon: (
+        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg>
+      ),
+    },
+    {
+      id: 3,
+      title: t('courses.spanish.title'),
+      description: t('courses.spanish.description'),
+      level: t('courses.spanish.level'),
+      duration: t('courses.spanish.duration'),
+      price: t('courses.spanish.price'),
+      features: [
+        t('courses.spanish.features.grammar'),
+        t('courses.spanish.features.conversation'),
+        t('courses.spanish.features.culture'),
+        t('courses.spanish.features.certification'),
+      ],
+      color: 'from-orange-500 to-orange-600',
+      icon: (
+        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      ),
+    },
+  ];
 
   return (
-    <section id="courses" className="py-24 bg-ivory-gradient relative overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-32 h-32 bg-gold/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-10 w-40 h-40 bg-navy/5 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-60 h-60 bg-gold/3 rounded-full blur-3xl"></div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="courses" ref={ref} className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-20"
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
+          className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-6xl font-display font-bold text-navy mb-6">{t('courses.title')}</h2>
-          <div className="w-32 h-1 bg-gradient-to-r from-gold to-gold-light mx-auto rounded-full"></div>
-          <p className="text-xl text-navy/70 mt-6 max-w-2xl mx-auto">
-            {t('courses.subtitle')}
+          {/* Badge */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="inline-flex items-center px-4 py-2 rounded-full bg-vibrant-red/10 text-vibrant-red text-sm font-medium mb-6"
+          >
+            <span className="w-2 h-2 bg-vibrant-red rounded-full mr-2"></span>
+            {t('courses.badge')}
+          </motion.div>
+
+          {/* Title */}
+          <h2 className="text-4xl sm:text-5xl font-heading font-bold text-deep-navy mb-6">
+            {t('courses.title')}
+          </h2>
+
+          {/* Description */}
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            {t('courses.description')}
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-10">
+        {/* Courses Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {courses.map((course, index) => (
             <motion.div
               key={course.id}
-              initial={{ opacity: 0, y: 100, x: index % 2 === 0 ? -50 : 50 }}
-              whileInView={{ opacity: 1, y: 0, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ 
-                duration: 0.8, 
-                delay: index * 0.2,
-                ease: "easeOut"
-              }}
-              whileHover={{ 
-                y: -15, 
-                scale: 1.02,
-                rotateY: 5,
-                transition: { duration: 0.3 }
-              }}
-              className="group relative"
+              initial={{ opacity: 0, y: 50 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+              transition={{ duration: 0.8, delay: 0.3 + index * 0.1 }}
+              className="group"
             >
-              <div className="glass-card rounded-2xl p-8 hover-lift relative overflow-hidden">
-                {/* Card background gradient */}
-                <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-white/5 rounded-2xl"></div>
-                
-                {/* Icon with enhanced styling */}
-                <motion.div 
-                  className="text-8xl mb-6 text-center relative z-10"
-                  whileHover={{ scale: 1.1, rotate: 5 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  {course.icon}
-                </motion.div>
-                
-                {/* Content */}
-                <div className="relative z-10">
-                  <h3 className="text-2xl font-display font-bold text-navy mb-4 text-center group-hover:text-gold transition-colors duration-300">
-                    {course.name}
-                  </h3>
-                  
-                  <div className="space-y-3 mb-8">
-                    <div className="flex items-center justify-between py-2 px-4 bg-white/30 rounded-lg backdrop-blur-sm">
-                      <span className="font-semibold text-navy/80">Levels:</span>
-                      <span className="text-navy/70">{course.levels}</span>
-                    </div>
-                    <div className="flex items-center justify-between py-2 px-4 bg-white/30 rounded-lg backdrop-blur-sm">
-                      <span className="font-semibold text-navy/80">Duration:</span>
-                      <span className="text-navy/70">{course.duration}</span>
+              <div className="card-elevated h-full flex flex-col overflow-hidden">
+                {/* Course Header */}
+                <div className={`relative p-8 bg-gradient-to-br ${course.color} text-white overflow-hidden`}>
+                  {/* Background Pattern */}
+                  <div className="absolute inset-0 opacity-10">
+                    <div className="absolute inset-0 bg-repeat" style={{backgroundImage: "url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%23ffffff\" fill-opacity=\"0.1\"%3E%3Ccircle cx=\"30\" cy=\"30\" r=\"4\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')"}}></div>
+                  </div>
+
+                  {/* Floating Elements */}
+                  <div className="absolute -top-4 -right-4 w-24 h-24 bg-white/10 rounded-full blur-xl"></div>
+                  <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-white/5 rounded-full blur-2xl"></div>
+
+                  <div className="relative z-10">
+                    {/* Icon */}
+                    <motion.div
+                      whileHover={{ scale: 1.1, rotate: 5 }}
+                      className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mb-6"
+                    >
+                      {course.icon}
+                    </motion.div>
+
+                    {/* Course Info */}
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-medium opacity-90">{course.level}</span>
+                        <span className="text-sm font-medium opacity-90">{course.duration}</span>
+                      </div>
+                      <h3 className="text-2xl font-heading font-bold">{course.title}</h3>
+                      <p className="text-white/90 text-sm leading-relaxed">{course.description}</p>
                     </div>
                   </div>
-                  
-                  <p className="text-navy/80 mb-8 text-center leading-relaxed">
-                    {course.description}
-                  </p>
-                  
-                  <motion.button
-                    whileHover={{ 
-                      scale: 1.05, 
-                      y: -3,
-                      boxShadow: "0 15px 30px rgba(31, 41, 55, 0.3)"
-                    }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => setSelectedCourse(course)}
-                    className="w-full bg-gradient-to-r from-navy to-navy-light text-white py-4 rounded-xl font-semibold hover:from-gold hover:to-gold-light hover:text-navy transition-all duration-300 shadow-lg hover:shadow-xl hover-bounce"
-                  >
-                    {t('courses.learnMore')}
-                  </motion.button>
                 </div>
-                
-                {/* Hover effect overlay */}
-                <div className="absolute inset-0 bg-gradient-to-br from-gold/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl"></div>
+
+                {/* Course Content */}
+                <div className="p-8 flex-1 flex flex-col">
+                  {/* Features */}
+                  <div className="space-y-4 mb-8">
+                    <h4 className="text-lg font-heading font-semibold text-deep-navy">
+                      {t('courses.features.title')}
+                    </h4>
+                    <ul className="space-y-3">
+                      {course.features.map((feature, featureIndex) => (
+                        <motion.li
+                          key={featureIndex}
+                          initial={{ opacity: 0, x: -20 }}
+                          animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
+                          transition={{ duration: 0.6, delay: 0.5 + index * 0.1 + featureIndex * 0.1 }}
+                          className="flex items-center space-x-3"
+                        >
+                          <div className="w-2 h-2 bg-vibrant-red rounded-full flex-shrink-0"></div>
+                          <span className="text-gray-600 text-sm">{feature}</span>
+                        </motion.li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Price and CTA */}
+                  <div className="mt-auto">
+                    <div className="flex items-center justify-between mb-6">
+                      <div>
+                        <span className="text-3xl font-heading font-bold text-deep-navy">
+                          {course.price}
+                        </span>
+                        <span className="text-gray-500 text-sm ml-2">/month</span>
+                      </div>
+                    </div>
+
+                    <motion.button
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      className={`w-full py-4 px-6 rounded-2xl font-semibold text-white bg-gradient-to-r ${course.color} hover:shadow-lg transition-all duration-300 group`}
+                    >
+                      <span className="flex items-center justify-center space-x-2">
+                        <span>{t('courses.cta')}</span>
+                        <motion.svg
+                          className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </motion.svg>
+                      </span>
+                    </motion.button>
+                  </div>
+                </div>
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Course Details Modal */}
-        <AnimatePresence>
-          {selectedCourse && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4"
-              onClick={() => setSelectedCourse(null)}
+        {/* Bottom CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          transition={{ duration: 0.8, delay: 0.8 }}
+          className="text-center mt-16"
+        >
+          <div className="bg-gradient-to-r from-deep-navy to-midnight-blue rounded-3xl p-12 text-white">
+            <h3 className="text-3xl font-heading font-bold mb-4">
+              {t('courses.bottom.title')}
+            </h3>
+            <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
+              {t('courses.bottom.description')}
+            </p>
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="btn-outline bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white hover:text-deep-navy"
             >
-              <motion.div
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.8, opacity: 0 }}
-                transition={{ duration: 0.3 }}
-                className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <div className="p-8">
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="flex items-center space-x-4">
-                      <span className="text-6xl">{selectedCourse.icon}</span>
-                      <div>
-                        <h3 className="text-3xl font-display font-bold text-navy">{selectedCourse.name}</h3>
-                        <p className="text-gold font-semibold">{selectedCourse.price}</p>
-                      </div>
-                    </div>
-                    <motion.button
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.9 }}
-                      onClick={() => setSelectedCourse(null)}
-                      className="text-gray-400 hover:text-gray-600 text-2xl"
-                    >
-                      ×
-                    </motion.button>
-                  </div>
-
-                  <div className="space-y-6">
-                    <div>
-                      <h4 className="text-xl font-semibold text-navy mb-3">Who it&apos;s for</h4>
-                      <p className="text-gray-700">{selectedCourse.whoFor}</p>
-                    </div>
-
-                    <div>
-                      <h4 className="text-xl font-semibold text-navy mb-3">What you&apos;ll learn</h4>
-                      <ul className="grid grid-cols-2 gap-2">
-                        {selectedCourse.features.map((feature: string, index: number) => (
-                          <li key={index} className="flex items-center space-x-2 text-gray-700">
-                            <span className="text-gold">✓</span>
-                            <span>{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="bg-ivory p-4 rounded-lg">
-                        <h5 className="font-semibold text-navy mb-2">Duration</h5>
-                        <p className="text-gray-700">{selectedCourse.duration}</p>
-                      </div>
-                      <div className="bg-ivory p-4 rounded-lg">
-                        <h5 className="font-semibold text-navy mb-2">Schedule</h5>
-                        <p className="text-gray-700">{selectedCourse.schedule}</p>
-                      </div>
-                    </div>
-
-                    <div className="flex space-x-4 pt-4">
-                      <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="flex-1 bg-gradient-to-r from-gold to-gold-light text-navy py-3 rounded-xl font-semibold hover:shadow-lg transition-all duration-300"
-                      >
-                        Book Free Trial
-                      </motion.button>
-                      <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="flex-1 bg-navy text-white py-3 rounded-xl font-semibold hover:bg-navy-light transition-all duration-300"
-                      >
-                        Contact Us
-                      </motion.button>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              {t('courses.bottom.cta')}
+            </motion.button>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
-}
+};
+
+export default Courses;

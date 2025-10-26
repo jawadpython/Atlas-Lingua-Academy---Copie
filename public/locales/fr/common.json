@@ -1,60 +1,193 @@
 {
   "nav": {
-    "home": "Accueil",
     "about": "À Propos",
     "courses": "Cours",
     "testimonials": "Témoignages",
-    "blog": "Blog",
-    "contact": "Contact"
+    "contact": "Contact",
+    "cta": "Commencer"
   },
   "hero": {
-    "slogan": "Maîtrisez les Langues, Maîtrisez les Opportunités.",
-    "subtext": "Formation professionnelle en langues pour adultes et organisations à Rabat.",
-    "exploreCourses": "Découvrir les Cours",
-    "bookTrial": "Réserver un Essai Gratuit"
+    "badge": "Apprentissage Linguistique Premium",
+    "title": "Maîtrisez les Langues, Maîtrisez les Opportunités",
+    "subtitle": "Transformez votre carrière et votre développement personnel avec nos cours de langues dirigés par des experts, conçus pour les professionnels et les apprenants ambitieux.",
+    "cta": {
+      "primary": "Explorer les Cours",
+      "secondary": "Rejoindre Maintenant"
+    },
+    "stats": {
+      "students": "Étudiants Satisfaits",
+      "languages": "Langues Enseignées",
+      "success": "Taux de Réussite"
+    },
+    "scroll": "Faites défiler pour explorer"
   },
   "about": {
-    "title": "Notre Philosophie",
-    "description": "Chez Atlas Lingua Academy, nous croyons que la maîtrise des langues ouvre les portes à des opportunités illimitées. Notre mission est d'aider les adultes et les professionnels à communiquer en toute confiance dans un monde globalisé. Nous combinons des méthodologies d'enseignement éprouvées avec une attention personnalisée pour assurer votre succès."
+    "badge": "À Propos de Nous",
+    "title": "Excellence dans l'Éducation Linguistique",
+    "description": "Chez Atlas Lingua Academy, nous croyons que l'apprentissage des langues va au-delà de la mémorisation de mots et de règles de grammaire. Il s'agit d'ouvrir des portes vers de nouvelles opportunités, de se connecter avec des personnes de différentes cultures et d'élargir votre vision du monde. Nos instructeurs expérimentés et nos méthodes d'enseignement innovantes garantissent que chaque étudiant atteint ses objectifs d'apprentissage linguistique.",
+    "features": {
+      "experience": {
+        "title": "15+ Ans d'Expérience",
+        "description": "Des décennies d'expertise en éducation linguistique"
+      },
+      "experts": {
+        "title": "Instructeurs Natifs",
+        "description": "Apprenez avec des locuteurs natifs certifiés"
+      },
+      "method": {
+        "title": "Méthodes Éprouvées",
+        "description": "Approches pédagogiques basées sur des preuves"
+      }
+    },
+    "cta": "En Savoir Plus sur Nous"
   },
   "courses": {
-    "title": "Nos Cours",
-    "learnMore": "En Savoir Plus",
+    "badge": "Nos Cours",
+    "title": "Choisissez Votre Parcours Linguistique",
+    "description": "Découvrez nos programmes linguistiques complets conçus pour répondre à vos besoins spécifiques, que vous soyez débutant ou que vous souhaitiez perfectionner vos compétences.",
     "english": {
-      "name": "Anglais pour Professionnels",
-      "levels": "Débutant à Avancé",
-      "duration": "3-12 mois"
+      "title": "Maîtrise de l'Anglais",
+      "description": "Cours d'anglais complet couvrant tous les aspects de la grammaire de base à la communication d'entreprise avancée.",
+      "level": "Tous Niveaux",
+      "duration": "6 Mois",
+      "price": "299€",
+      "features": {
+        "grammar": "Grammaire Avancée",
+        "conversation": "Pratique de Fluence",
+        "business": "Anglais des Affaires",
+        "certification": "Préparation IELTS"
+      }
     },
     "french": {
-      "name": "Excellence en Français",
-      "levels": "Débutant à Avancé",
-      "duration": "3-12 mois"
+      "title": "Excellence Française",
+      "description": "Maîtrisez la langue de l'amour et de la diplomatie avec notre programme français immersif.",
+      "level": "Tous Niveaux",
+      "duration": "8 Mois",
+      "price": "349€",
+      "features": {
+        "grammar": "Grammaire Française",
+        "conversation": "Français Conversationnel",
+        "culture": "Culture Française",
+        "certification": "Préparation DELF"
+      }
     },
     "spanish": {
-      "name": "Maîtrise de l'Espagnol",
-      "levels": "Débutant à Avancé",
-      "duration": "3-12 mois"
+      "title": "Fluence Espagnole",
+      "description": "Apprenez l'une des langues les plus parlées au monde avec notre cours d'espagnol dynamique.",
+      "level": "Tous Niveaux",
+      "duration": "6 Mois",
+      "price": "279€",
+      "features": {
+        "grammar": "Grammaire Espagnole",
+        "conversation": "Pratique Orale",
+        "culture": "Culture Latine",
+        "certification": "Préparation DELE"
+      }
+    },
+    "features": {
+      "title": "Ce qui est Inclus"
+    },
+    "cta": "Commencer l'Apprentissage",
+    "bottom": {
+      "title": "Prêt à Commencer Votre Parcours Linguistique ?",
+      "description": "Rejoignez des milliers d'étudiants qui ont transformé leur carrière et leur vie grâce à l'apprentissage des langues.",
+      "cta": "Commencer Aujourd'hui"
     }
   },
   "testimonials": {
-    "title": "Ce que Disent Nos Étudiants"
-  },
-  "blog": {
-    "title": "Dernières Réflexions",
-    "readMore": "Lire la Suite"
+    "badge": "Histoires de Succès",
+    "title": "Ce que Disent Nos Étudiants",
+    "description": "Écoutez nos étudiants qui ont atteint leurs objectifs d'apprentissage linguistique et transformé leur carrière.",
+    "testimonial1": {
+      "name": "Sarah Johnson",
+      "role": "Directrice Marketing",
+      "company": "TechCorp",
+      "content": "Le cours d'anglais à Atlas Lingua Academy a complètement transformé ma carrière. Les instructeurs sont formidables et le programme est parfaitement structuré pour les professionnels."
+    },
+    "testimonial2": {
+      "name": "Ahmed Al-Rashid",
+      "role": "Analyste d'Affaires",
+      "company": "Global Finance",
+      "content": "J'ai appris le français en seulement 8 mois et maintenant je peux communiquer en toute confiance avec nos clients internationaux. Les méthodes d'enseignement sont exceptionnelles."
+    },
+    "testimonial3": {
+      "name": "Maria Rodriguez",
+      "role": "Chef de Projet",
+      "company": "Innovation Labs",
+      "content": "Le cours d'espagnol a dépassé mes attentes. L'aspect immersion culturelle a rendu l'apprentissage tellement plus engageant et efficace."
+    },
+    "testimonial4": {
+      "name": "David Chen",
+      "role": "Ingénieur Logiciel",
+      "company": "StartupXYZ",
+      "content": "Atlas Lingua Academy m'a aidé à atteindre la fluidité en anglais, ce qui a ouvert des portes vers des opportunités internationales que je n'aurais jamais pensé possibles."
+    },
+    "stats": {
+      "satisfaction": "Satisfaction Étudiants",
+      "students": "Diplômés",
+      "languages": "Langues Disponibles"
+    }
   },
   "contact": {
-    "title": "Contactez-Nous",
-    "name": "Nom",
-    "email": "Email",
-    "message": "Message",
-    "courseInterest": "Intérêt de Cours",
-    "submit": "Envoyer un Message",
-    "success": "Merci ! Nous vous recontacterons bientôt."
+    "badge": "Contactez-Nous",
+    "title": "Prêt à Commencer l'Apprentissage ?",
+    "description": "Contactez-nous aujourd'hui pour commencer votre parcours d'apprentissage linguistique. Notre équipe est là pour vous aider à choisir le cours parfait et répondre à toutes vos questions.",
+    "info": {
+      "address": {
+        "title": "Visitez-Nous",
+        "details": "123 Rue de l'Éducation, Rabat 10000, Maroc"
+      },
+      "phone": {
+        "title": "Appelez-Nous",
+        "details": "+212 5XX-XXX-XXX"
+      },
+      "email": {
+        "title": "Écrivez-Nous",
+        "details": "info@atlaslingua.ma"
+      }
+    },
+    "map": {
+      "title": "Notre Localisation",
+      "placeholder": "Carte interactive sera affichée ici"
+    },
+    "form": {
+      "title": "Envoyez-nous un Message",
+      "description": "Remplissez le formulaire ci-dessous et nous vous répondrons dans les 24 heures.",
+      "name": "Nom Complet",
+      "namePlaceholder": "Entrez votre nom complet",
+      "email": "Adresse Email",
+      "emailPlaceholder": "Entrez votre adresse email",
+      "phone": "Numéro de Téléphone",
+      "phonePlaceholder": "Entrez votre numéro de téléphone",
+      "message": "Message",
+      "messagePlaceholder": "Parlez-nous de vos objectifs d'apprentissage linguistique...",
+      "submit": "Envoyer le Message",
+      "submitting": "Envoi en cours...",
+      "success": "Merci ! Votre message a été envoyé avec succès."
+    }
   },
   "footer": {
-    "address": "123 Avenue Hassan II, Rabat, Maroc",
-    "hours": "Lun - Sam: 9h00 - 19h00",
-    "copyright": "© 2025 Atlas Lingua Academy. Tous droits réservés."
+    "description": "Atlas Lingua Academy s'engage à fournir une éducation linguistique de classe mondiale qui permet aux étudiants d'atteindre leurs objectifs personnels et professionnels.",
+    "sections": {
+      "academy": "Académie",
+      "courses": "Cours",
+      "support": "Support"
+    },
+    "links": {
+      "about": "À Propos",
+      "courses": "Nos Cours",
+      "testimonials": "Témoignages",
+      "contact": "Contact",
+      "english": "Anglais",
+      "french": "Français",
+      "spanish": "Espagnol",
+      "german": "Allemand",
+      "help": "Centre d'Aide",
+      "faq": "FAQ",
+      "privacy": "Politique de Confidentialité",
+      "terms": "Conditions d'Utilisation",
+      "cookies": "Politique des Cookies"
+    },
+    "copyright": "Tous droits réservés."
   }
 }
